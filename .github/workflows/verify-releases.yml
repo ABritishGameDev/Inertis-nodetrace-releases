@@ -68,7 +68,8 @@ jobs:
                   raise SystemExit('Missing required files or unexpected installer.')
               base = 'https://github.com/' + repo + '/releases/download/' + tag + '/'
               for key in required:
-                  if assets[key]['browser_download_url'] != base + key or not 0 < assets[key]['size'] < 2**31:
+                  # GitHub keeps the repository's own capitalisation in asset URLs; URLs are case-insensitive there.
+                  if assets[key]['browser_download_url'].lower() != (base + key).lower() or not 0 < assets[key]['size'] < 2**31:
                       raise SystemExit('Unexpected asset URL or size.')
               with urllib.request.urlopen(base + name + '.sha256', timeout=30) as f:
                   checksum = f.read(4097).decode('ascii').strip()
@@ -87,7 +88,7 @@ jobs:
               hashes = [str(p.get('sha256', '')).lower() for p in manifest.get('platforms', [])]
               if (size != assets[name]['size'] or checksum.lower() != sha + '  ' + name.lower()
                       or assets[name]['digest'] != 'sha256:' + sha
-                      or urls != [base + name] or hashes != [sha]):
+                      or [u.lower() for u in urls if isinstance(u, str)] != [(base + name).lower()] or hashes != [sha]):
                   raise SystemExit('Installer checksum, size or update manifest mismatch.')
               print('Verified the public installer and checksum for', tag)
           PY
