@@ -1,6 +1,6 @@
 # Privacy
 
-This page describes what NodeTrace 1.0-rc19 does with your data. It is a factual description of the software, not a legal policy.
+This page describes what NodeTrace 1.0-rc20 does with your data. It is a factual description of the software, not a legal policy.
 
 ## In short
 

@@ -1,6 +1,6 @@
 # System requirements
 
-For version 1.0-rc19.
+For version 1.0-rc20.
 
 | | Required | Notes |
 | --- | --- | --- |

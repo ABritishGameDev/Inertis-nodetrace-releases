@@ -1,6 +1,6 @@
 # Known limitations
 
-For version 1.0-rc19, a release candidate in public preview.
+For version 1.0-rc20, a release candidate in public preview.
 
 ## Accuracy
 
@@ -14,8 +14,7 @@ Check anything important in Unreal Engine before you rely on it.
 
 ## The app
 
-- Scenarios are edited as JSON.
-- There is no side-by-side scenario comparison yet. It is [being worked on](../ROADMAP.md).
+- Diagnostics read the graph without running it. They can miss problems, and potential issues can be false alarms.
 - Long values can be cut short on small pins. Select the node to read the full value.
 - At some window sizes the page can scroll when you select a log entry far down the list. Scroll back up to see the header.
 - Graphs imported from Unreal are read-only.

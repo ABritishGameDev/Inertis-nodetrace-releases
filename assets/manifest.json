@@ -1,115 +1,135 @@
 {
   "product": "Inertis NodeTrace",
-  "version": "1.0-rc19",
+  "version": "1.0-rc20",
   "captured": "2026-12-27",
-  "method": "Real application windows of the public release, captured on Windows Server 2025 (GitHub-hosted runner)",
+  "method": "Real windows of version 1.0-rc20, captured on Windows Server 2025 (GitHub-hosted runner)",
   "content": "Original demonstration content by Inertis Studios",
   "screenshots": [
     {
       "file": "assets/screenshots/01-main-workspace.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/02-whole-graph.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/03-door-and-key.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/04-breakpoint-debugging.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/05-test-scenarios.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/06-before-after.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/07-branch-coverage.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/08-behaviour-tree.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/09-overview.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/10-diagnostics.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/11-feature-designer.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/12-blueprint-architect.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/13-node-library.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     },
     {
       "file": "assets/screenshots/14-unreal-bridge.png",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
+      "size": "1906x1073"
+    },
+    {
+      "file": "assets/screenshots/15-examples.png",
+      "version": "1.0-rc20",
+      "size": "1906x1073"
+    },
+    {
+      "file": "assets/screenshots/16-compare-scenarios.png",
+      "version": "1.0-rc20",
+      "size": "1906x1073"
+    },
+    {
+      "file": "assets/screenshots/17-diagnostics.png",
+      "version": "1.0-rc20",
+      "size": "1906x1073"
+    },
+    {
+      "file": "assets/screenshots/18-test-lab.png",
+      "version": "1.0-rc20",
       "size": "1906x1073"
     }
   ],
   "demonstrations": [
     {
       "file": "assets/demonstrations/compare-scenarios.gif",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "edited": "Pauses changed for reading and duration"
     },
     {
       "file": "assets/demonstrations/compare-scenarios.mp4",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "edited": "Pauses changed for reading and duration"
     },
     {
       "file": "assets/demonstrations/find-the-wrong-branch.gif",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "edited": "Pauses changed for reading and duration"
     },
     {
       "file": "assets/demonstrations/find-the-wrong-branch.mp4",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "edited": "Pauses changed for reading and duration"
     },
     {
       "file": "assets/demonstrations/follow-execution.gif",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "edited": "Pauses changed for reading and duration"
     },
     {
       "file": "assets/demonstrations/follow-execution.mp4",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "edited": "Pauses changed for reading and duration"
     },
     {
       "file": "assets/demonstrations/overview.mp4",
-      "version": "1.0-rc19",
+      "version": "1.0-rc20",
       "edited": "Pauses changed for reading and duration; captions added"
     }
   ]

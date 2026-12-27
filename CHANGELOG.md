@@ -2,6 +2,22 @@
 
 Installers for each version are on the [Releases page](https://github.com/ABritishGameDev/inertis-nodetrace-releases/releases). All versions so far are pre-releases.
 
+## 1.0-rc20 (27 December 2026)
+
+**New**
+- **Compare Scenarios.** Run up to twelve situations side by side, or test two versions of a graph against each other. NodeTrace names the first node where they part. A member of r/UnrealEngine5 asked how it compares to A/B testing in the engine, and this is the answer.
+- **Examples.** Ten small graphs with scenarios and explanations. Six have a broken copy to fix.
+- **Diagnostics** page with plain explanations, suggested fixes and a link to each node.
+- **Replay.** Follow a run along its numbered route at the speed you choose. Breakpoints can have a condition.
+- **What works with Unreal Engine** list, with the share of your own graph that can run in NodeTrace.
+
+**Improved**
+- **Test Lab** uses a form instead of JSON. It has groups, history and reports in Markdown, CSV, JSON and JUnit.
+- **Variable Watch** shows the first, previous and current value, every change, and which nodes read or set it.
+
+**Fixed**
+- A test that uses something the simulator cannot do is reported as unsupported, never as failed or passed.
+
 ## 1.0-rc19 (22 December 2026)
 
 **New**

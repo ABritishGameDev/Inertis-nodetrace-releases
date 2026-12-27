@@ -1,6 +1,6 @@
 # Installing NodeTrace
 
-Current version: **1.0-rc19** (22 December 2026), Windows 10 or 11, 64-bit.
+Current version: **1.0-rc20** (27 December 2026), Windows 10 or 11, 64-bit.
 
 ## Before you start
 
@@ -12,7 +12,7 @@ You need about 1 GB of free space for the installer and the program. Unreal Engi
 
 ## Install
 
-1. Download [`NodeTrace_Setup.exe`](https://github.com/ABritishGameDev/inertis-nodetrace-releases/releases/download/v1.0-rc19/NodeTrace_Setup.exe).
+1. Download [`NodeTrace_Setup.exe`](https://github.com/ABritishGameDev/inertis-nodetrace-releases/releases/download/v1.0-rc20/NodeTrace_Setup.exe).
 2. Check the file if you like (see below).
 3. Run it. If SmartScreen appears and you downloaded the file from this page, choose **More info**, then **Run anyway**.
 4. Choose where to install it and which parts you want. **Complete** adds the example projects, offline manuals and the Unreal plugin source. **Core editor only** is enough for everything except the plugin.
@@ -25,7 +25,7 @@ If the Microsoft WebView2 runtime is missing, the installer adds it from its own
 The published SHA-256 of `NodeTrace_Setup.exe` is:
 
 ```
-36e506a56b7adf85ceff7e83638c1d325da65bb10dcc3f2752618ace455f5503
+2efad02845d9bdce501409eb1c9efdf028b0150725ea6a330c560a6ccde0c53f
 ```
 
 In PowerShell, in the folder that holds the download:
@@ -34,7 +34,7 @@ In PowerShell, in the folder that holds the download:
 Get-FileHash .\NodeTrace_Setup.exe -Algorithm SHA256
 ```
 
-The two values must match (upper or lower case does not matter). The same value is in `NodeTrace_Setup.exe.sha256` on the [release page](https://github.com/ABritishGameDev/inertis-nodetrace-releases/releases/tag/v1.0-rc19). A matching checksum proves you have the file we published. It is not a substitute for a code signature.
+The two values must match (upper or lower case does not matter). The same value is in `NodeTrace_Setup.exe.sha256` on the [release page](https://github.com/ABritishGameDev/inertis-nodetrace-releases/releases/tag/v1.0-rc20). A matching checksum proves you have the file we published. It is not a substitute for a code signature.
 
 ## Update
 

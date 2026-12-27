@@ -1,6 +1,6 @@
 # Features
 
-Everything on this page is in the public 1.0-rc19 build. Planned work is in the [roadmap](../ROADMAP.md).
+Everything on this page is in the public 1.0-rc20 build. Planned work is in the [roadmap](../ROADMAP.md).
 
 ## Blueprint Editor
 
@@ -16,17 +16,34 @@ Everything on this page is in the public 1.0-rc19 build. Planned work is in the 
 
 - Every run is recorded. Step forwards and backwards through it.
 - Pause, continue and stop. Set a breakpoint on any node.
-- **Variable Watch** shows the values, and the **Execution Log** shows each change.
+- **Replay** follows the numbered route at the speed you choose. Paths that were not used are dimmed.
+- Breakpoints can have a condition, such as pausing only when Health is 0 or less.
+- **Variable Watch** shows first, previous and current values, every change, and the nodes that read or set each variable.
 - Every result is labelled as simulated.
+
+## Compare Scenarios
+
+<img src="../assets/screenshots/16-compare-scenarios.png" alt="Four damage cases side by side with the first difference marked" width="100%">
+
+- Up to twelve situations side by side, with one as the baseline.
+- Or run the same situations through two versions of a graph.
+- See the first node where runs part, and compare values, branches and results.
+- Save scenarios, and export the comparison as Markdown, CSV or JSON.
 
 ## Test Lab
 
-<img src="../assets/screenshots/05-test-scenarios.png" alt="Test Lab with saved scenarios and results" width="100%">
+<img src="../assets/screenshots/18-test-lab.png" alt="Test Lab with groups and the details of a failed test" width="100%">
 
-- Save scenarios with inputs, timed events and expected results.
-- Run them all together. Results are passed, failed, unsupported or unasserted.
-- **Generate boundary probes** suggests edge cases to consider.
-- Export results as JSON.
+- Fill in what each value starts as and should end as. No JSON needed.
+- Groups, earlier runs, and a mark on tests that used to pass.
+- A failure names the node it started at and can be replayed on the graph.
+- Results are passed, failed, unsupported or no checks. Reports in Markdown, CSV, JSON and JUnit.
+
+## Examples
+
+<img src="../assets/screenshots/15-examples.png" alt="Example library" width="100%">
+
+Doors, crafting, inventory, damage, stamina, ammunition, weather, quests, NPC decisions and shops. Each has an explanation and scenarios. Six have a broken copy.
 
 ## Repair Lab
 
@@ -42,9 +59,9 @@ Shows which true and false paths your tests have used. The times shown are for N
 
 ## Diagnostics
 
-<img src="../assets/screenshots/10-diagnostics.png" alt="Diagnostics for a shop graph with deliberate mistakes" width="100%">
+<img src="../assets/screenshots/17-diagnostics.png" alt="Diagnostics explaining a potential issue in a reload graph" width="100%">
 
-**Compile / Validate** finds missing execution targets, missing data sources, unsupported nodes and nodes that cannot be reached.
+Finds missing links and values, nodes that can never run, unused variables, loops with no way out, conditions that never change and more. Each finding explains the problem, suggests a fix and links to the node. Rules of thumb are marked as **potential issues**. **Compile / Validate** in the editor runs the structural checks.
 
 ## Behaviour Trees and states
 

@@ -1,6 +1,12 @@
 # Examples
 
-The example projects are in the [`examples`](../examples) folder. They were checked with 1.0-rc19.
+## In the app
+
+Open **Examples** in NodeTrace. There are ten, from a locked door to a shop, and six have a broken copy to practise on. Adding one never touches your own graphs. **Reset to original** puts an example back to how it was.
+
+## Larger projects
+
+Three bigger projects are in the [`examples`](../examples) folder. They were checked with 1.0-rc20.
 
 | File | Shows | Result when you run the tests |
 | --- | --- | --- |

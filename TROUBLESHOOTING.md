@@ -18,10 +18,10 @@ NodeTrace draws its window with Microsoft Edge WebView2, and the installer inclu
 
 Importing a project replaces the open workspace. Open **Recovery & Support > Workspace revisions** to export or restore an earlier version.
 
-## A scenario says "unsupported" or "unasserted"
+## A scenario says "unsupported" or "no checks"
 
 - **Unsupported**: the run reached a node NodeTrace cannot simulate. See [Compatibility](docs/compatibility.md).
-- **Unasserted**: the scenario has no expected result, so there is nothing to pass or fail. Add an `expect` entry.
+- **No checks**: the test has no expected result, so there is nothing to pass or fail. Fill in **Should end as** for at least one value.
 
 ## I cannot edit a graph
 

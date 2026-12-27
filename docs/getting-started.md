@@ -1,57 +1,37 @@
 # Getting started
 
-This takes about five minutes. You will open an example, find a real logic mistake with a test, and see why it happens.
+This takes about five minutes. You will open an example, compare four situations, and find a real logic mistake.
 
 ## 1. Open the example
 
 1. [Install NodeTrace](../INSTALLATION.md) and start it.
-2. Open [`crafting-bug.json`](../examples/crafting-bug.json) and use the download button to save it.
-3. Choose **Import project** at the top right and pick the file.
+2. Open **Examples** from the left and choose **Crafting and resources**.
 
-> Importing replaces the open workspace. If you already have work in NodeTrace, choose **Export JSON** first.
+<img src="../assets/screenshots/15-examples.png" alt="The example library, with a description, instructions and a broken copy for each graph" width="100%">
 
-The project has two graphs: a first draft of a crafting system, and a fixed version.
+A sword costs two iron ingots and needs a free slot. Using up the ingots frees theirs. Examples are added beside your own graphs and never replace them.
 
-## 2. Run the tests
+## 2. Compare the situations
 
-Open **Test Lab** from the left and press **Run suite**.
+Press **Compare its scenarios**. Each column is one situation, with its starting values and its result.
 
-<img src="../assets/screenshots/05-test-scenarios.png" alt="Test Lab results with scenario B marked failed" width="100%">
+<img src="../assets/screenshots/16-compare-scenarios.png" alt="Compare scenarios showing several situations side by side, with the first difference marked on the graph" width="100%">
 
-Seven scenarios pass. **"B: 2 ingots, inventory full (first draft)"** fails. The player has exactly the two ingots needed, and using them would free a slot, so the sword should be crafted. The draft says no.
+The picture above is the damage example. The outlined node is the first place where the two runs part. Select any node to open it in the editor.
 
-## 3. See why
+## 3. Find the mistake
 
-1. Select **BP_Workbench / CraftSword (first draft)** in the Project Explorer and open the **Blueprint Editor**.
-2. Under **Simulation settings**, set **Input overrides** to `{"IronIngots": 2, "FreeSlots": 0}`.
-3. Press **Play**. The wires show the path that was taken.
-4. Use the step buttons beside **Play** to move through the run. The highlighted node, the log and the values move together.
+Go back to **Examples** and press **Compare with the broken copy**. The same situations now run through both versions, and NodeTrace shows which ones no longer agree. **Show me how to find it** gives a hint.
 
-The draft asks "is a slot free?" before the ingots are used up, so it never finds out that a slot was about to open.
+## 4. Watch a run
 
-## 4. Look at the fix
+Open the graph, press **Play**, then use the step buttons or **Replay**. The route is numbered, unused paths are dimmed, and **Variable Watch** shows every change.
 
-Open **BP_Workbench / CraftSword**, the fixed version, and run it with the same inputs. It uses the ingots, frees the slot, then checks for room.
+<img src="../assets/screenshots/01-main-workspace.png" alt="The crafting graph partway through a run, with the active branch highlighted" width="100%">
 
-<img src="../assets/screenshots/01-main-workspace.png" alt="The fixed crafting graph after a successful run" width="100%">
+## 5. Keep a test
 
-## 5. Add a case of your own
-
-In **Test Lab**, copy one of the scenarios, change its name and inputs, and set what you expect:
-
-```json
-{
-  "name": "E: 4 ingots, inventory full",
-  "asset": "craft",
-  "inputs": { "IronIngots": 4, "FreeSlots": 0 },
-  "expect": [
-    { "field": "result", "value": false },
-    { "key": "IronIngots", "value": 4 }
-  ]
-}
-```
-
-Choose **Save scenarios**, then **Run suite**.
+Open **Test Lab** and choose **New test**. Pick the graph, fill in **Starts as** and **Should end as**, and press **Run all tests**. Run them again whenever you change something. A test that used to pass is marked.
 
 ## Useful keys
 
