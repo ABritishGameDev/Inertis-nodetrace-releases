@@ -6,7 +6,7 @@ For version 1.0-rc20.
 | --- | --- | --- |
 | **Operating system** | Windows 10 or 11, 64-bit | No macOS or Linux version |
 | **Download** | 309 MB | One installer file |
-| **Installed size** | 33 MB, plus Microsoft WebView2 if Windows does not already have it | Measured on a clean Windows machine |
+| **Installed size** | 34 MB, plus Microsoft WebView2 if Windows does not already have it | Measured on a clean Windows machine |
 | **Extra downloads** | None | |
 | **Dependencies** | None to install yourself | Microsoft WebView2 is added from the installer if it is missing |
 | **Graphics card** | Any | Nothing depends on a particular GPU |

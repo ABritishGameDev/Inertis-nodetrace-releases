@@ -124,7 +124,7 @@ The full version is in [Getting started](docs/getting-started.md).
 | --- | --- |
 | **Operating system** | Windows 10 or 11, 64-bit |
 | **Download** | 309 MB |
-| **Installed size** | 33 MB, plus Microsoft WebView2 if Windows does not already have it |
+| **Installed size** | 34 MB, plus Microsoft WebView2 if Windows does not already have it |
 | **Other downloads** | None. Everything needed is in the installer, including the Microsoft WebView2 runtime |
 | **Graphics card** | No particular card needed |
 | **Internet** | Not needed after download |
