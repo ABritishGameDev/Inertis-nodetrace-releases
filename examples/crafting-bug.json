@@ -1,0 +1,705 @@
+{
+  "schema": "nodetrace.project/1",
+  "name": "Crafting bug example",
+  "assets": [
+    {
+      "id": "craft_draft",
+      "name": "BP_Workbench / CraftSword (first draft)",
+      "kind": "blueprint",
+      "entry": "start",
+      "variables": {
+        "IronIngots": 2,
+        "FreeSlots": 1,
+        "Swords": 0,
+        "Message": ""
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Craft Sword",
+          "op": "entry",
+          "x": 0,
+          "y": 40,
+          "next": {
+            "then": "hasIron"
+          }
+        },
+        {
+          "id": "enough",
+          "label": "Enough iron?",
+          "op": "ge",
+          "x": 18,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "hasIron",
+          "label": "Has 2 ingots?",
+          "op": "branch",
+          "x": 250,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "enough"
+            }
+          },
+          "next": {
+            "true": "slotEarly",
+            "false": "noIron"
+          }
+        },
+        {
+          "id": "noIron",
+          "label": "Not enough iron",
+          "op": "set",
+          "x": 500,
+          "y": 230,
+          "var": "Message",
+          "inputs": {
+            "value": "Not enough iron"
+          },
+          "next": {
+            "then": "fail"
+          }
+        },
+        {
+          "id": "fail",
+          "label": "Return: not crafted",
+          "op": "return",
+          "x": 750,
+          "y": 230,
+          "inputs": {
+            "value": false
+          }
+        },
+        {
+          "id": "slotOkE",
+          "label": "Free slot?",
+          "op": "ge",
+          "x": 268,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "FreeSlots"
+            },
+            "b": 1
+          }
+        },
+        {
+          "id": "slotEarly",
+          "label": "Slot free now?",
+          "op": "branch",
+          "x": 500,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "slotOkE"
+            }
+          },
+          "next": {
+            "true": "consume",
+            "false": "full"
+          }
+        },
+        {
+          "id": "minus",
+          "label": "Ingots left",
+          "op": "sub",
+          "x": 750,
+          "y": -150,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "consume",
+          "label": "Consume 2 ingots",
+          "op": "set",
+          "x": 750,
+          "y": 40,
+          "var": "IronIngots",
+          "inputs": {
+            "value": {
+              "node": "minus"
+            }
+          },
+          "next": {
+            "then": "stackEmpty"
+          }
+        },
+        {
+          "id": "isZero",
+          "label": "Stack used up?",
+          "op": "eq",
+          "x": 1000,
+          "y": -150,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 0
+          }
+        },
+        {
+          "id": "stackEmpty",
+          "label": "Stack used up?",
+          "op": "branch",
+          "x": 1000,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "isZero"
+            }
+          },
+          "next": {
+            "true": "freeSlot",
+            "false": "addSword"
+          }
+        },
+        {
+          "id": "freeSlot",
+          "label": "Free the slot",
+          "op": "increment",
+          "x": 1250,
+          "y": -130,
+          "var": "FreeSlots",
+          "inputs": {
+            "amount": 1
+          },
+          "next": {
+            "then": "addSword"
+          }
+        },
+        {
+          "id": "full",
+          "label": "Inventory full",
+          "op": "set",
+          "x": 750,
+          "y": 420,
+          "var": "Message",
+          "inputs": {
+            "value": "Inventory full"
+          },
+          "next": {
+            "then": "fail2"
+          }
+        },
+        {
+          "id": "fail2",
+          "label": "Return: not crafted",
+          "op": "return",
+          "x": 1000,
+          "y": 420,
+          "inputs": {
+            "value": false
+          }
+        },
+        {
+          "id": "addSword",
+          "label": "Add sword",
+          "op": "increment",
+          "x": 1250,
+          "y": -20,
+          "var": "Swords",
+          "inputs": {
+            "amount": 1
+          },
+          "next": {
+            "then": "useSlot"
+          }
+        },
+        {
+          "id": "useSlot",
+          "label": "Use the slot",
+          "op": "increment",
+          "x": 1500,
+          "y": -20,
+          "var": "FreeSlots",
+          "inputs": {
+            "amount": -1
+          },
+          "next": {
+            "then": "done"
+          }
+        },
+        {
+          "id": "done",
+          "label": "Sword crafted",
+          "op": "set",
+          "x": 1750,
+          "y": -20,
+          "var": "Message",
+          "inputs": {
+            "value": "Sword crafted"
+          },
+          "next": {
+            "then": "ok"
+          }
+        },
+        {
+          "id": "ok",
+          "label": "Return: crafted",
+          "op": "return",
+          "x": 2000,
+          "y": -20,
+          "inputs": {
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "craft",
+      "name": "BP_Workbench / CraftSword",
+      "kind": "blueprint",
+      "entry": "start",
+      "variables": {
+        "IronIngots": 2,
+        "FreeSlots": 1,
+        "Swords": 0,
+        "Message": ""
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Craft Sword",
+          "op": "entry",
+          "x": 0,
+          "y": 40,
+          "next": {
+            "then": "hasIron"
+          }
+        },
+        {
+          "id": "enough",
+          "label": "Enough iron?",
+          "op": "ge",
+          "x": 18,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "hasIron",
+          "label": "Has 2 ingots?",
+          "op": "branch",
+          "x": 250,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "enough"
+            }
+          },
+          "next": {
+            "true": "consume",
+            "false": "noIron"
+          }
+        },
+        {
+          "id": "noIron",
+          "label": "Not enough iron",
+          "op": "set",
+          "x": 500,
+          "y": 230,
+          "var": "Message",
+          "inputs": {
+            "value": "Not enough iron"
+          },
+          "next": {
+            "then": "fail"
+          }
+        },
+        {
+          "id": "fail",
+          "label": "Return: not crafted",
+          "op": "return",
+          "x": 750,
+          "y": 230,
+          "inputs": {
+            "value": false
+          }
+        },
+        {
+          "id": "minus",
+          "label": "Ingots left",
+          "op": "sub",
+          "x": 500,
+          "y": -150,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "consume",
+          "label": "Consume 2 ingots",
+          "op": "set",
+          "x": 500,
+          "y": 40,
+          "var": "IronIngots",
+          "inputs": {
+            "value": {
+              "node": "minus"
+            }
+          },
+          "next": {
+            "then": "stackEmpty"
+          }
+        },
+        {
+          "id": "isZero",
+          "label": "Stack used up?",
+          "op": "eq",
+          "x": 750,
+          "y": -150,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 0
+          }
+        },
+        {
+          "id": "stackEmpty",
+          "label": "Stack used up?",
+          "op": "branch",
+          "x": 750,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "isZero"
+            }
+          },
+          "next": {
+            "true": "freeSlot",
+            "false": "hasSlot"
+          }
+        },
+        {
+          "id": "freeSlot",
+          "label": "Free the slot",
+          "op": "increment",
+          "x": 1000,
+          "y": -130,
+          "var": "FreeSlots",
+          "inputs": {
+            "amount": 1
+          },
+          "next": {
+            "then": "hasSlot"
+          }
+        },
+        {
+          "id": "slotOk",
+          "label": "Free slot?",
+          "op": "ge",
+          "x": 1000,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "FreeSlots"
+            },
+            "b": 1
+          }
+        },
+        {
+          "id": "hasSlot",
+          "label": "Room for the sword?",
+          "op": "branch",
+          "x": 1250,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "slotOk"
+            }
+          },
+          "next": {
+            "true": "addSword",
+            "false": "refund"
+          }
+        },
+        {
+          "id": "plus",
+          "label": "Ingots + 2",
+          "op": "add",
+          "x": 1250,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "refund",
+          "label": "Give ingots back",
+          "op": "set",
+          "x": 1500,
+          "y": 210,
+          "var": "IronIngots",
+          "inputs": {
+            "value": {
+              "node": "plus"
+            }
+          },
+          "next": {
+            "then": "full"
+          }
+        },
+        {
+          "id": "full",
+          "label": "Inventory full",
+          "op": "set",
+          "x": 1750,
+          "y": 210,
+          "var": "Message",
+          "inputs": {
+            "value": "Inventory full"
+          },
+          "next": {
+            "then": "fail2"
+          }
+        },
+        {
+          "id": "fail2",
+          "label": "Return: not crafted",
+          "op": "return",
+          "x": 2000,
+          "y": 210,
+          "inputs": {
+            "value": false
+          }
+        },
+        {
+          "id": "addSword",
+          "label": "Add sword",
+          "op": "increment",
+          "x": 1500,
+          "y": -20,
+          "var": "Swords",
+          "inputs": {
+            "amount": 1
+          },
+          "next": {
+            "then": "useSlot"
+          }
+        },
+        {
+          "id": "useSlot",
+          "label": "Use the slot",
+          "op": "increment",
+          "x": 1750,
+          "y": -20,
+          "var": "FreeSlots",
+          "inputs": {
+            "amount": -1
+          },
+          "next": {
+            "then": "done"
+          }
+        },
+        {
+          "id": "done",
+          "label": "Sword crafted",
+          "op": "set",
+          "x": 2000,
+          "y": -20,
+          "var": "Message",
+          "inputs": {
+            "value": "Sword crafted"
+          },
+          "next": {
+            "then": "ok"
+          }
+        },
+        {
+          "id": "ok",
+          "label": "Return: crafted",
+          "op": "return",
+          "x": 2250,
+          "y": -20,
+          "inputs": {
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "A: 2 ingots, 1 free slot (first draft)",
+      "asset": "craft_draft",
+      "inputs": {
+        "IronIngots": 2,
+        "FreeSlots": 1
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "Swords",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "B: 2 ingots, inventory full (first draft)",
+      "asset": "craft_draft",
+      "inputs": {
+        "IronIngots": 2,
+        "FreeSlots": 0
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "Swords",
+          "value": 1
+        },
+        {
+          "key": "FreeSlots",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "C: 3 ingots, inventory full (first draft)",
+      "asset": "craft_draft",
+      "inputs": {
+        "IronIngots": 3,
+        "FreeSlots": 0
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": false
+        },
+        {
+          "key": "IronIngots",
+          "value": 3
+        },
+        {
+          "key": "Message",
+          "value": "Inventory full"
+        }
+      ]
+    },
+    {
+      "name": "D: 1 ingot (first draft)",
+      "asset": "craft_draft",
+      "inputs": {
+        "IronIngots": 1,
+        "FreeSlots": 1
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": false
+        },
+        {
+          "key": "Message",
+          "value": "Not enough iron"
+        }
+      ]
+    },
+    {
+      "name": "A: 2 ingots, 1 free slot (fixed)",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 2,
+        "FreeSlots": 1
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "Swords",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "B: 2 ingots, inventory full (fixed)",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 2,
+        "FreeSlots": 0
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "Swords",
+          "value": 1
+        },
+        {
+          "key": "FreeSlots",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "C: 3 ingots, inventory full (fixed)",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 3,
+        "FreeSlots": 0
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": false
+        },
+        {
+          "key": "IronIngots",
+          "value": 3
+        },
+        {
+          "key": "Message",
+          "value": "Inventory full"
+        }
+      ]
+    },
+    {
+      "name": "D: 1 ingot (fixed)",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 1,
+        "FreeSlots": 1
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": false
+        },
+        {
+          "key": "Message",
+          "value": "Not enough iron"
+        }
+      ]
+    }
+  ]
+}

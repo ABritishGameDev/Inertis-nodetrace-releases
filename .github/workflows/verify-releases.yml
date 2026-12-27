@@ -42,9 +42,19 @@ jobs:
                   conn.close()
 
           tree = get('/git/trees/main?recursive=1')
-          allowed = {'README.md', 'LICENSE', 'LICENSE.md', 'THIRD_PARTY_NOTICES.txt',
-                     '.github/workflows/verify-releases.yml'}
-          if tree['truncated'] or any(e['type'] != 'tree' and e['path'] not in allowed for e in tree['tree']):
+          # Documentation, images and example projects only. Application source is never allowed here.
+          allowed = {'LICENSE', 'THIRD_PARTY_NOTICES.txt', '.github/workflows/verify-releases.yml',
+                     'assets/manifest.json'}
+          patterns = [
+              r'(README|CHANGELOG|FAQ|INSTALLATION|TROUBLESHOOTING|SUPPORT|SECURITY|ROADMAP|LICENSE|PRIVACY)\.md',
+              r'docs/[a-z0-9-]+\.md',
+              r'\.github/ISSUE_TEMPLATE/[a-z-]+\.yml',
+              r'assets/(branding|screenshots|thumbnails|demonstrations)/[a-z0-9-]+\.(png|webp|gif|mp4)',
+              r'examples/[a-z0-9-]+\.json',
+          ]
+          def expected(path):
+              return path in allowed or any(re.fullmatch(p, path) for p in patterns)
+          if tree['truncated'] or any(e['type'] != 'tree' and not expected(e['path']) for e in tree['tree']):
               raise SystemExit('Unexpected repository contents. Review the distribution file list.')
           print('Distribution repository file check passed.')
           event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())

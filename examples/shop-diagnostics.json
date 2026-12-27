@@ -1,0 +1,134 @@
+{
+  "schema": "nodetrace.project/1",
+  "name": "Diagnostics example",
+  "assets": [
+    {
+      "id": "shop",
+      "name": "BP_Shop / BuyItem (needs fixing)",
+      "kind": "blueprint",
+      "entry": "start",
+      "variables": {
+        "Gold": 30,
+        "Price": 25,
+        "Owned": false
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Buy Item",
+          "op": "entry",
+          "x": 0,
+          "y": 40,
+          "next": {
+            "then": "canAfford"
+          }
+        },
+        {
+          "id": "enough",
+          "label": "Enough gold?",
+          "op": "ge",
+          "x": 0,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "Gold"
+            },
+            "b": {
+              "var": "Price"
+            }
+          }
+        },
+        {
+          "id": "canAfford",
+          "label": "Can afford it?",
+          "op": "branch",
+          "x": 250,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "enough"
+            }
+          },
+          "next": {
+            "true": "pay",
+            "false": "sayNo"
+          }
+        },
+        {
+          "id": "left",
+          "label": "Gold left",
+          "op": "sub",
+          "x": 500,
+          "y": -150,
+          "inputs": {
+            "a": {
+              "var": "Gold"
+            },
+            "b": {
+              "node": "priceAfterDiscount"
+            }
+          }
+        },
+        {
+          "id": "pay",
+          "label": "Pay",
+          "op": "set",
+          "x": 500,
+          "y": 40,
+          "var": "Gold",
+          "inputs": {
+            "value": {
+              "node": "left"
+            }
+          },
+          "next": {
+            "then": "done"
+          }
+        },
+        {
+          "id": "own",
+          "label": "Give the item",
+          "op": "set",
+          "x": 750,
+          "y": -130,
+          "var": "Owned",
+          "inputs": {
+            "value": true
+          },
+          "next": {
+            "then": "done"
+          }
+        },
+        {
+          "id": "done",
+          "label": "Return: bought",
+          "op": "return",
+          "x": 750,
+          "y": 40,
+          "inputs": {
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "Has enough gold",
+      "asset": "shop",
+      "inputs": {
+        "Gold": 30
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "Owned",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

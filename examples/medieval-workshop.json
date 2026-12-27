@@ -1,0 +1,676 @@
+{
+  "schema": "nodetrace.project/1",
+  "name": "Medieval workshop example",
+  "assets": [
+    {
+      "id": "craft",
+      "name": "BP_Workbench / CraftSword",
+      "kind": "blueprint",
+      "entry": "start",
+      "variables": {
+        "IronIngots": 2,
+        "FreeSlots": 1,
+        "Swords": 0,
+        "Message": ""
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Craft Sword",
+          "op": "entry",
+          "x": 0,
+          "y": 40,
+          "next": {
+            "then": "hasIron"
+          }
+        },
+        {
+          "id": "enough",
+          "label": "Enough iron?",
+          "op": "ge",
+          "x": 18,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "hasIron",
+          "label": "Has 2 ingots?",
+          "op": "branch",
+          "x": 250,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "enough"
+            }
+          },
+          "next": {
+            "true": "consume",
+            "false": "noIron"
+          }
+        },
+        {
+          "id": "noIron",
+          "label": "Not enough iron",
+          "op": "set",
+          "x": 500,
+          "y": 230,
+          "var": "Message",
+          "inputs": {
+            "value": "Not enough iron"
+          },
+          "next": {
+            "then": "fail"
+          }
+        },
+        {
+          "id": "fail",
+          "label": "Return: not crafted",
+          "op": "return",
+          "x": 750,
+          "y": 230,
+          "inputs": {
+            "value": false
+          }
+        },
+        {
+          "id": "minus",
+          "label": "Ingots left",
+          "op": "sub",
+          "x": 500,
+          "y": -150,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "consume",
+          "label": "Consume 2 ingots",
+          "op": "set",
+          "x": 500,
+          "y": 40,
+          "var": "IronIngots",
+          "inputs": {
+            "value": {
+              "node": "minus"
+            }
+          },
+          "next": {
+            "then": "stackEmpty"
+          }
+        },
+        {
+          "id": "isZero",
+          "label": "Stack used up?",
+          "op": "eq",
+          "x": 750,
+          "y": -150,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 0
+          }
+        },
+        {
+          "id": "stackEmpty",
+          "label": "Stack used up?",
+          "op": "branch",
+          "x": 750,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "isZero"
+            }
+          },
+          "next": {
+            "true": "freeSlot",
+            "false": "hasSlot"
+          }
+        },
+        {
+          "id": "freeSlot",
+          "label": "Free the slot",
+          "op": "increment",
+          "x": 1000,
+          "y": -130,
+          "var": "FreeSlots",
+          "inputs": {
+            "amount": 1
+          },
+          "next": {
+            "then": "hasSlot"
+          }
+        },
+        {
+          "id": "slotOk",
+          "label": "Free slot?",
+          "op": "ge",
+          "x": 1000,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "FreeSlots"
+            },
+            "b": 1
+          }
+        },
+        {
+          "id": "hasSlot",
+          "label": "Room for the sword?",
+          "op": "branch",
+          "x": 1250,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "node": "slotOk"
+            }
+          },
+          "next": {
+            "true": "addSword",
+            "false": "refund"
+          }
+        },
+        {
+          "id": "plus",
+          "label": "Ingots + 2",
+          "op": "add",
+          "x": 1250,
+          "y": 230,
+          "inputs": {
+            "a": {
+              "var": "IronIngots"
+            },
+            "b": 2
+          }
+        },
+        {
+          "id": "refund",
+          "label": "Give ingots back",
+          "op": "set",
+          "x": 1500,
+          "y": 210,
+          "var": "IronIngots",
+          "inputs": {
+            "value": {
+              "node": "plus"
+            }
+          },
+          "next": {
+            "then": "full"
+          }
+        },
+        {
+          "id": "full",
+          "label": "Inventory full",
+          "op": "set",
+          "x": 1750,
+          "y": 210,
+          "var": "Message",
+          "inputs": {
+            "value": "Inventory full"
+          },
+          "next": {
+            "then": "fail2"
+          }
+        },
+        {
+          "id": "fail2",
+          "label": "Return: not crafted",
+          "op": "return",
+          "x": 2000,
+          "y": 210,
+          "inputs": {
+            "value": false
+          }
+        },
+        {
+          "id": "addSword",
+          "label": "Add sword",
+          "op": "increment",
+          "x": 1500,
+          "y": -20,
+          "var": "Swords",
+          "inputs": {
+            "amount": 1
+          },
+          "next": {
+            "then": "useSlot"
+          }
+        },
+        {
+          "id": "useSlot",
+          "label": "Use the slot",
+          "op": "increment",
+          "x": 1750,
+          "y": -20,
+          "var": "FreeSlots",
+          "inputs": {
+            "amount": -1
+          },
+          "next": {
+            "then": "done"
+          }
+        },
+        {
+          "id": "done",
+          "label": "Sword crafted",
+          "op": "set",
+          "x": 2000,
+          "y": -20,
+          "var": "Message",
+          "inputs": {
+            "value": "Sword crafted"
+          },
+          "next": {
+            "then": "ok"
+          }
+        },
+        {
+          "id": "ok",
+          "label": "Return: crafted",
+          "op": "return",
+          "x": 2250,
+          "y": -20,
+          "inputs": {
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "name": "BP_ForgeDoor / TryOpen",
+      "kind": "blueprint",
+      "entry": "start",
+      "variables": {
+        "HasForgeKey": false,
+        "IsLocked": true,
+        "DoorOpen": false
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Try Open",
+          "op": "entry",
+          "x": 0,
+          "y": 40,
+          "next": {
+            "then": "locked"
+          }
+        },
+        {
+          "id": "locked",
+          "label": "Is it locked?",
+          "op": "branch",
+          "x": 250,
+          "y": 40,
+          "inputs": {
+            "condition": {
+              "var": "IsLocked"
+            }
+          },
+          "next": {
+            "true": "key",
+            "false": "open"
+          }
+        },
+        {
+          "id": "key",
+          "label": "Has the key?",
+          "op": "branch",
+          "x": 500,
+          "y": 160,
+          "inputs": {
+            "condition": {
+              "var": "HasForgeKey"
+            }
+          },
+          "next": {
+            "true": "unlock",
+            "false": "no"
+          }
+        },
+        {
+          "id": "unlock",
+          "label": "Unlock",
+          "op": "set",
+          "x": 750,
+          "y": 120,
+          "var": "IsLocked",
+          "inputs": {
+            "value": false
+          },
+          "next": {
+            "then": "open"
+          }
+        },
+        {
+          "id": "open",
+          "label": "Open the door",
+          "op": "set",
+          "x": 1000,
+          "y": 40,
+          "var": "DoorOpen",
+          "inputs": {
+            "value": true
+          },
+          "next": {
+            "then": "yes"
+          }
+        },
+        {
+          "id": "yes",
+          "label": "Return: opened",
+          "op": "return",
+          "x": 1250,
+          "y": 40,
+          "inputs": {
+            "value": true
+          }
+        },
+        {
+          "id": "no",
+          "label": "Return: still locked",
+          "op": "return",
+          "x": 750,
+          "y": 340,
+          "inputs": {
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "blacksmith",
+      "name": "BT_Blacksmith",
+      "kind": "behaviour",
+      "blackboard": {
+        "HourOfDay": 10,
+        "CustomerNear": false,
+        "ForgeLit": true,
+        "Action": "Idle"
+      },
+      "root": {
+        "id": "root",
+        "label": "Blacksmith routine",
+        "type": "selector",
+        "children": [
+          {
+            "id": "sleep",
+            "label": "Close up for the night",
+            "type": "task",
+            "action": "set",
+            "key": "Action",
+            "value": "Sleep",
+            "decorators": [
+              {
+                "key": "HourOfDay",
+                "op": "ge",
+                "value": 20
+              }
+            ]
+          },
+          {
+            "id": "serve",
+            "label": "Serve the customer",
+            "type": "task",
+            "action": "set",
+            "key": "Action",
+            "value": "Serve",
+            "decorators": [
+              {
+                "key": "CustomerNear",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "light",
+            "label": "Light the forge",
+            "type": "task",
+            "action": "set",
+            "key": "Action",
+            "value": "LightForge",
+            "decorators": [
+              {
+                "key": "ForgeLit",
+                "value": false
+              }
+            ]
+          },
+          {
+            "id": "work",
+            "label": "Work the anvil",
+            "type": "task",
+            "action": "set",
+            "key": "Action",
+            "value": "Forge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest",
+      "name": "ST_CommissionQuest",
+      "kind": "state",
+      "initial": "Offered",
+      "variables": {
+        "Accepted": false,
+        "SwordDelivered": false,
+        "Reward": 0
+      },
+      "states": {
+        "Offered": {
+          "transitions": [
+            {
+              "target": "InProgress",
+              "conditions": [
+                {
+                  "key": "Accepted",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "InProgress": {
+          "transitions": [
+            {
+              "target": "Complete",
+              "conditions": [
+                {
+                  "key": "SwordDelivered",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "Complete": {
+          "on_enter": {
+            "Reward": 50
+          }
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "A: 2 ingots, 1 free slot",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 2,
+        "FreeSlots": 1
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "Swords",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "B: 2 ingots, inventory full",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 2,
+        "FreeSlots": 0
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "Swords",
+          "value": 1
+        },
+        {
+          "key": "FreeSlots",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "C: 3 ingots, inventory full",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 3,
+        "FreeSlots": 0
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": false
+        },
+        {
+          "key": "IronIngots",
+          "value": 3
+        },
+        {
+          "key": "Message",
+          "value": "Inventory full"
+        }
+      ]
+    },
+    {
+      "name": "D: 1 ingot",
+      "asset": "craft",
+      "inputs": {
+        "IronIngots": 1,
+        "FreeSlots": 1
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": false
+        },
+        {
+          "key": "Message",
+          "value": "Not enough iron"
+        }
+      ]
+    },
+    {
+      "name": "Door: locked, no key",
+      "asset": "door",
+      "inputs": {},
+      "expect": [
+        {
+          "field": "result",
+          "value": false
+        },
+        {
+          "key": "DoorOpen",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "Door: locked, has key",
+      "asset": "door",
+      "inputs": {
+        "HasForgeKey": true
+      },
+      "expect": [
+        {
+          "field": "result",
+          "value": true
+        },
+        {
+          "key": "IsLocked",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "Blacksmith closes at night",
+      "asset": "blacksmith",
+      "inputs": {
+        "HourOfDay": 21,
+        "CustomerNear": true
+      },
+      "expect": [
+        {
+          "key": "Action",
+          "value": "Sleep"
+        }
+      ]
+    },
+    {
+      "name": "Blacksmith serves customers",
+      "asset": "blacksmith",
+      "inputs": {
+        "CustomerNear": true
+      },
+      "expect": [
+        {
+          "key": "Action",
+          "value": "Serve"
+        }
+      ]
+    },
+    {
+      "name": "Quest pays 50 on delivery",
+      "asset": "quest",
+      "inputs": {},
+      "expect": [
+        {
+          "field": "result",
+          "value": "Complete"
+        },
+        {
+          "key": "Reward",
+          "value": 50
+        }
+      ],
+      "ticks": 4,
+      "stimuli": [
+        {
+          "tick": 0,
+          "values": {
+            "Accepted": true
+          }
+        },
+        {
+          "tick": 2,
+          "values": {
+            "SwordDelivered": true
+          }
+        }
+      ]
+    }
+  ]
+}
